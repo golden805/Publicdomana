@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>حساب مجموع النقاط لكل فريق</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial;
+      direction: rtl;
+      text-align: center;
+      margin: 20px;
+    }
+
+    .team {
+      display: block;
+      margin: 20px auto;
+      padding: 15px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 350px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .team input[type="number"] {
+      width: 50px;
+      margin: 5px 3px;
+      text-align: center;
+    }
+
+    .result {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    .team-name {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .inputs-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    input[type="text"] {
+      width: 40%;
+      max-width: 200px;
+      margin: 5px;
+      padding: 5px;
+      text-align: center;
+    }
+
+    button {
+      margin: 10px;
+      padding: 10px 15px;
+      font-size: 16px;
+      border: none;
+      background-color: #4285f4;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #3367d6;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- إدخال أسماء الفرق -->
+  <div style="margin-bottom: 20px;">
+    <input type="text" id="name1" placeholder="أدخل اسم الفريق الأول" oninput="updateTeamNames()">
+    <input type="text" id="name2" placeholder="أدخل اسم الفريق الثاني" oninput="updateTeamNames()">
+  </div>
+
+  <!-- الفريق 1 -->
+  <div class="team" id="team1">
+    <div class="team-name" id="label1">فريق 1</div>
+    <div class="inputs-container" id="inputs1">
+      <script>
+        for(let i=0; i<10; i++) {
+          document.write('<input type="number" id="t1_' + i + '" placeholder="0">');
+        }
+      </script>
+    </div>
+    <div class="result" id="sum1">المجموع: 0</div>
+  </div>
+
+  <!-- الفريق 2 -->
+  <div class="team" id="team2">
+    <div class="team-name" id="label2">فريق 2</div>
+    <div class="inputs-container" id="inputs2">
+      <script>
+        for(let i=0; i<10; i++) {
+          document.write('<input type="number" id="t2_' + i + '" placeholder="0">');
+        }
+      </script>
+    </div>
+    <div class="result" id="sum2">المجموع: 0</div>
+  </div>
+
+  <!-- الأزرار -->
+  <div style="margin-top: 20px;">
+    <button onclick="calculateSums()">احسب المجموع</button>
+    <button onclick="resetFields()">تصفير الحقول</button>
+  </div>
+
+  <script>
+    function calculateSums() {
+      let sum1 = 0;
+      let sum2 = 0;
+
+      for (let i = 0; i < 10; i++) {
+        let val1 = document.getElementById('t1_' + i).value;
+        let val2 = document.getElementById('t2_' + i).value;
+
+        sum1 += parseFloat(val1) || 0;
+        sum2 += parseFloat(val2) || 0;
+      }
+
+      document.getElementById('sum1').innerText = 'المجموع: ' + sum1;
+      document.getElementById('sum2').innerText = 'المجموع: ' + sum2;
+    }
+
+    function resetFields() {
+      for (let i = 0; i < 10; i++) {
+        document.getElementById('t1_' + i).value = '';
+        document.getElementById('t2_' + i).value = '';
+      }
+
+      document.getElementById('sum1').innerText = 'المجموع: 0';
+      document.getElementById('sum2').innerText = 'المجموع: 0';
+    }
+
+    function updateTeamNames() {
+      let name1 = document.getElementById('name1').value.trim();
+      let name2 = document.getElementById('name2').value.trim();
+
+      document.getElementById('label1').innerText = name1 || 'فريق 1';
+      document.getElementById('label2').innerText = name2 || 'فريق 2';
+    }
+  </script>
+
+</body>
+</html>
